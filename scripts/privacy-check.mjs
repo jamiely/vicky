@@ -9,7 +9,7 @@ const git = (args) => execFileSync('git', args, { cwd, encoding: 'utf8' });
 const files = git(['ls-tree', '-r', '--name-only', tree]).trim().split('\n');
 const scratch = files.filter((file) => /(^|\/)(\.agents|\.playwright-mcp)\//.test(file));
 if (scratch.length) console.error(`Tracked private scratch: ${scratch.join(', ')}`);
-const patterns = '/Users/|/home/[^/[:space:]]+/|[A-Za-z]:\\\\(Users|arcade)\\\\|vermilion|lavender-arcade-backup|jamie[.]ly@gmail[.]com|hermes@|[.]localdomain|tailscale[.]com|JoyToKey[^[:space:]]*[.](cfg|ahk)';
+const patterns = '/Users/|/home/[^/[:space:]]+/|[A-Za-z]:\\\\(Users|arcade)\\\\|[[:alnum:]]+-arcade-backup|@gmail[.]com|[.]localdomain|tailscale[.]com|JoyToKey[^[:space:]]*[.](cfg|ahk)';
 let matches = false;
 try {
   const output = git(['grep', '-n', '-I', '-i', '-E', patterns, tree, '--', '.', ':!scripts/privacy-check.mjs']);
