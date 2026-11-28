@@ -53,6 +53,10 @@ Open with `?debug=1`, then press backquote (`` ` ``) or the DEBUG button to togg
 - **Lighting editor:** pick a light; toggle it, change its color, intensity, and position, or add point and spot lights.
 - **Presets:** save and load settings (localStorage); copy the current values as JSON.
 
+## Privacy checks
+
+Run `node scripts/privacy-check.mjs` to check tracked HEAD source for private paths, machine identities, and agent scratch. CI also runs pinned Gitleaks against fetched history. Ignored local files are not audited by the privacy check.
+
 ## Test
 
 ```sh
@@ -92,23 +96,12 @@ npm run build:electron:win  # Windows x64 portable + NSIS installer
 - A pearl pushed off the tray reaches the disk.
 - A tall window switches to the portrait layout.
 
-`.github/workflows/release-electron.yml` builds, smoke-tests, and packages the Windows app on every push and pull request. Every push to `main` refreshes the rolling `latest` prerelease; a `v*` tag publishes a versioned release.
+`.github/workflows/release-electron.yml` builds, smoke-tests, and packages the Windows app on every push and pull request. Publishing is paused pending the public-release audit. After audit approval, a manual workflow dispatch with `release_approved` enabled can refresh the rolling `latest` prerelease or publish a selected `v*` tag.
 For LaunchBox, point it at the `portable.exe` and pass `--fullscreen` as its command-line argument. On a cabinet whose Windows display is set to portrait, the window is tall, so the game uses the straight-on vertical layout.
 
-### Vermilion cabinet controls
+### Controller setup
 
-The Windows x64 Electron portable build is installed in LaunchBox's **Arcade** platform as **Neon Reef** at `C:\arcade\Neon Reef\Neon-Reef-0.2.0-win-x64-portable.exe`.
-
-Both connected controllers use the same two physical button numbers as the existing cabinet profiles:
-
-| Button | JoyToKey key | Action |
-| --- | --- | --- |
-| 7 | Space | Hold to fire; release to stop |
-| 5 | C | Hold for 1.5 seconds to exit (free play: a tap does nothing) |
-
-LaunchBox's before-launch additional application runs `C:\arcade\Neon Reef\JoyToKey_NeonReef.ahk`, which loads `Documents\JoyToKey\NeonReef.cfg`. The hold-to-exit shortcut is scoped to the game's window. The hook stops JoyToKey and releases its mapped keys when the game exits, so its bindings do not remain active in LaunchBox. Other games' profiles are unchanged.
-
-The installed game and mapped Windows keys were exercised remotely; physical button presses still need a cabinet-side check.
+Map the primary controller button to **Space** (hold to fire, release to stop). **C** is unused in free play; any controller-based exit shortcut should be configured externally and scoped to the game window. **Escape** quits the desktop app. Keep machine-specific paths, mappings, and launcher hooks in private deployment documentation.
 
 
 ## Docs

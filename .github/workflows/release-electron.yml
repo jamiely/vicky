@@ -2,6 +2,12 @@ name: Release Electron (Windows)
 
 on:
   workflow_dispatch:
+    inputs:
+      release_approved:
+        description: Publish only after the public-release audit is approved
+        type: boolean
+        default: false
+        required: true
   pull_request:
   push:
     branches: [main]
@@ -45,8 +51,8 @@ jobs:
 
   publish:
     needs: windows-build
-    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
-    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' && inputs.release_approved == true && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
     steps:

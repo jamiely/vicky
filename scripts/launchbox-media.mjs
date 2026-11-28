@@ -5,10 +5,10 @@
 //
 // --art-only skips the game and recomposes the logo and posters from the screenshots already in docs/launchbox/.
 //
-// --ref picks the build to capture: a git ref (default `latest`, the release the cabinet runs) is checked out
+// --ref picks the build to capture: a git ref (default `latest`) is checked out
 // into a temporary worktree and built there; `--ref .` captures this checkout as it is. Needs Google Chrome
 // (Playwright's `chrome` channel) and ffmpeg. Output mirrors LaunchBox's own folders under docs/launchbox/, so
-// installing is a copy of that tree over C:\Users\arcade\LaunchBox (see docs/launchbox/README.md).
+// installing is a copy into your LaunchBox directory (see docs/launchbox/README.md).
 import { chromium } from 'playwright';
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync, existsSync } from 'node:fs';
