@@ -30,6 +30,8 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      - name: Verify notice build and target runtime hooks
+        run: npm run test:notices
       - name: Build and smoke desktop game
         run: npm run electron:smoke
       - name: Package Windows portable and installer

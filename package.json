@@ -8,11 +8,12 @@
   "author": "Jamie Ly",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && node scripts/copy-notices.mjs",
+    "test:notices": "node --test scripts/notices-check.mjs",
     "test": "vitest run",
     "coverage": "vitest run --coverage",
     "typecheck": "tsc --noEmit",
-    "build:electron:web": "tsc --noEmit && vite build",
+    "build:electron:web": "npm run build",
     "electron:start": "npm run build:electron:web && electron .",
     "electron:dev": "node scripts/electron-dev.mjs",
     "electron:smoke": "npm run build:electron:web && node scripts/electron-smoke.mjs",
@@ -33,6 +34,9 @@
     "vitest": "^5.0.3"
   },
   "build": {
+    "afterExtract": "scripts/after-extract-notices.mjs",
+    "afterPack": "scripts/after-pack-notices.mjs",
+    "extraResources": [{ "from": "third-party-notices", "to": "third-party-notices" }],
     "appId": "com.jamiely.neonreef",
     "productName": "Neon Reef",
     "directories": {
