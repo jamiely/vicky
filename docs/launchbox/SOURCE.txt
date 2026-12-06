@@ -1,1 +1,1 @@
-Neon Reef media captured from latest (e7ec8e8) by scripts/launchbox-media.mjs
+Neon Reef media captured from 10d343b (10d343b) by scripts/launchbox-media.mjs

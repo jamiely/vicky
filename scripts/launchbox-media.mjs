@@ -40,7 +40,9 @@ const GAME = {
         await page.waitForTimeout(2200 + (i % 2) * 900);
         await page.keyboard.up('Space');
       }
-      if (i % 4 === 3) await page.getByRole('button', { name: /CREDITS/ }).click();
+      // Builds with credits have a +CREDITS button; free-play builds don't.
+      const credits = page.getByRole('button', { name: /CREDITS/ });
+      if (i % 4 === 3 && (await credits.count())) await credits.click();
       await page.waitForTimeout(500);
     }
   },
