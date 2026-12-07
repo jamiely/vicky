@@ -5,6 +5,9 @@ import type { Run } from '../rules/run';
 
 const FEED_LIMIT = 5;
 const FEED_MS = 4000;
+export const STAMP_MS = 2400;
+const CONFETTI = 36;
+const CONFETTI_COLORS = ['#ffd400', '#ff6ad5', '#5eeeff', '#ffffff', '#ff8a3d'];
 
 /** Between-run state the overlay shows; null fields are inactive. */
 export interface ArcadeView {
@@ -39,7 +42,7 @@ export class Hud {
   private readonly feed: HTMLOListElement;
   private html = '';
 
-  constructor(host: HTMLElement) {
+  constructor(private readonly host: HTMLElement) {
     const top = document.createElement('header');
     top.className = 'hud-top';
     const stat = (label: string, extra = ''): HTMLElement => {
@@ -176,6 +179,29 @@ export class Hud {
   private table(scores: HighScore[]): string {
     if (scores.length === 0) return '<ol class="high-scores"><li class="empty">YOUR NAME HERE</li></ol>';
     return `<ol class="high-scores">${scores.map((s) => `<li><span>${s.initials}</span><strong>${fmt(s.score)}</strong></li>`).join('')}</ol>`;
+  }
+
+  /**
+   * Big moment: a giant stamp over the machine (headline and optional amount), with a confetti burst for a jackpot.
+   * A newer stamp replaces the current one.
+   */
+  stamp(kind: 'jackpot' | 'ballParty' | 'ticketParty', title: string, detail = ''): void {
+    this.host.querySelector('.stamp')?.remove();
+    const el = document.createElement('div');
+    el.className = `stamp stamp-${kind}`;
+    el.setAttribute('role', 'status');
+    el.innerHTML = `<b>${title}</b>${detail ? `<strong>${detail}</strong>` : ''}`;
+    if (kind === 'jackpot') {
+      for (let i = 0; i < CONFETTI; i++) {
+        const bit = document.createElement('i');
+        const angle = (i / CONFETTI) * Math.PI * 2;
+        const reach = 9 + (i % 4) * 3;
+        bit.style.cssText = `--x:${(Math.cos(angle) * reach).toFixed(1)}em;--y:${(Math.sin(angle) * reach * 0.7 + 6).toFixed(1)}em;--r:${(i * 97) % 720}deg;background:${CONFETTI_COLORS[i % CONFETTI_COLORS.length]};animation-delay:${(i % 3) * 60}ms`;
+        el.append(bit);
+      }
+    }
+    this.host.append(el);
+    setTimeout(() => el.remove(), STAMP_MS);
   }
 
   push(notice: Notice): void {

@@ -85,12 +85,10 @@ export class GameRules {
         return [];
       }
       case 'lucky':
-        if (this.pearlReserve === 0) {
-          this.notices.push({ text: 'BIG BALL LUCKY: tower is empty', tone: 'info' });
-          return [];
-        }
+        // An empty tower is a non-event (its miss cue plays); a feed line for it buried the wins (~25 per run).
+        if (this.pearlReserve === 0) return [];
         this.pearlReserve--;
-        this.notices.push({ text: `BIG BALL LUCKY: pearl released (${this.pearlReserve} left in tower)`, tone: 'win' });
+        this.notices.push({ text: 'LUCKY! Big pearl released', tone: 'win' });
         return [{ type: 'dropPearl' }];
     }
   }

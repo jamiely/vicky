@@ -492,15 +492,20 @@ describe('slots, pearls, and parties', () => {
     const jackpot = vi.spyOn(game.sound, 'jackpot');
     const pocket = vi.spyOn(game.sound, 'pocket');
     const flash = vi.spyOn(game.stage, 'flash');
+    const stamp = vi.spyOn(game.hud, 'stamp');
     game.applyPocket('yellow');
     expect(pocket).toHaveBeenCalledWith('yellow', false);
+    expect(stamp).not.toHaveBeenCalled();
     game.startParty('ball');
+    expect(stamp).toHaveBeenLastCalledWith('ballParty', 'BALL PARTY!', expect.any(String));
     const pot = game.rules.jackpot;
     game.applyPocket('yellow');
     expect(jackpot).toHaveBeenCalledWith(pot);
     expect(flash).toHaveBeenCalledWith('jackpot', pot);
+    expect(stamp).toHaveBeenLastCalledWith('jackpot', 'SUPER JACKPOT!', `+${pot.toLocaleString('en-US')}`);
     game.applyPocket('red');
     expect(pocket).toHaveBeenLastCalledWith('red', true);
+    expect(stamp).toHaveBeenCalledTimes(2); // the party's stamp, then the jackpot's; a normal payout stamps nothing
   });
 });
 

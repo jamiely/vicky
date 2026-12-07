@@ -3,7 +3,7 @@ import { RUN } from '../config';
 import { InitialsEntry, type HighScore } from '../rules/arcade';
 import { GameRules } from '../rules/game';
 import { Run } from '../rules/run';
-import { clock, Hud, type ArcadeView } from './hud';
+import { clock, Hud, STAMP_MS, type ArcadeView } from './hud';
 
 let host: HTMLElement;
 beforeEach(() => {
@@ -141,6 +141,20 @@ describe('Hud', () => {
     expect(items[0]!.className).toBe('tone-jackpot');
     vi.advanceTimersByTime(4000);
     expect(host.querySelectorAll('.feed li')).toHaveLength(0);
+  });
+
+  it('stamps a big moment over the machine, one at a time, with confetti only for a jackpot, then clears it', () => {
+    vi.useFakeTimers();
+    const hud = new Hud(host);
+    hud.stamp('ballParty', 'BALL PARTY!', 'DOUBLE BALLS');
+    expect(host.querySelector('.stamp')!.textContent).toBe('BALL PARTY!DOUBLE BALLS');
+    expect(host.querySelectorAll('.stamp i')).toHaveLength(0);
+    hud.stamp('jackpot', 'SUPER JACKPOT!', '+1,202');
+    expect(host.querySelectorAll('.stamp')).toHaveLength(1);
+    expect(host.querySelector('.stamp-jackpot strong')!.textContent).toBe('+1,202');
+    expect(host.querySelectorAll('.stamp i').length).toBeGreaterThan(20);
+    vi.advanceTimersByTime(STAMP_MS);
+    expect(host.querySelector('.stamp')).toBeNull();
   });
 
   it('labels the mute button with the current state', () => {

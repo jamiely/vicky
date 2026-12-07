@@ -96,7 +96,9 @@ describe('pearl circulation', () => {
     g.onSlot(BALL);
     for (let i = 0; i < RULES.pearlReserveStart; i++) expect(g.onSlot(LUCKY)).toEqual([{ type: 'dropPearl' }]);
     expect(g.pearlReserve).toBe(0);
+    expect(g.drainNotices().filter((n) => n.text === 'LUCKY! Big pearl released')).toHaveLength(RULES.pearlReserveStart);
     expect(g.onSlot(LUCKY)).toEqual([]);
+    expect(g.drainNotices()).toEqual([]); // an empty tower adds no feed line
     expect(g.ladder).toEqual({ ball: 1, ticket: 0 });
   });
 

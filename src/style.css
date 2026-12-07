@@ -84,6 +84,39 @@ button { font: inherit; }
 .feed .tone-loss { border-color: #ff7598; color: #ffb3c4; }
 @keyframes slide { from { opacity: 0; transform: translateX(16px); } }
 
+/* Big-moment stamp over the machine: slams in, holds, fades (Hud.stamp removes it after STAMP_MS). */
+.stamp {
+  position: absolute; left: 50%; top: 42%; z-index: 3; width: calc(100% - 24px); max-width: 30em;
+  display: grid; justify-items: center; gap: 0.15em; text-align: center; pointer-events: none;
+  transform: translate(-50%, -50%); animation: stamp 2.4s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+.stamp b {
+  font-size: min(8.5vw, 6.5vh); font-weight: 900; font-style: italic; letter-spacing: 0.02em; line-height: 1;
+  color: var(--gold); -webkit-text-stroke: 0.06em #2a0838; paint-order: stroke fill;
+  text-shadow: 0 0 0.3em rgba(255, 212, 0, 0.8), 0 0.08em 0 #2a0838; white-space: nowrap;
+}
+.stamp strong {
+  padding: 0.2em 0.7em; border-radius: 0.4em; background: rgba(8, 2, 20, 0.82); color: #fff;
+  font-size: min(3.6vw, 2.8vh); font-weight: 900; letter-spacing: 0.06em; white-space: nowrap;
+}
+.stamp-jackpot strong { font-size: min(8vw, 6vh); color: var(--gold); box-shadow: 0 0 1em rgba(255, 212, 0, 0.6); }
+.stamp-ballParty b { color: var(--pink); text-shadow: 0 0 0.3em rgba(255, 106, 213, 0.8), 0 0.08em 0 #2a0838; }
+.stamp-ticketParty b { color: var(--cyan); text-shadow: 0 0 0.3em rgba(94, 238, 255, 0.8), 0 0.08em 0 #2a0838; }
+.stamp i {
+  position: absolute; left: 50%; top: 50%; width: 0.7em; height: 0.35em; border-radius: 0.1em;
+  animation: confetti 1.6s cubic-bezier(0.15, 0.7, 0.4, 1) both;
+}
+@keyframes stamp {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(2.6) rotate(-8deg); }
+  12% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(-3deg); }
+  80% { opacity: 1; transform: translate(-50%, -50%) scale(1.04) rotate(-3deg); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(0.9) rotate(-3deg); }
+}
+@keyframes confetti {
+  from { transform: translate(-50%, -50%); opacity: 1; }
+  to { transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) rotate(var(--r)); opacity: 0; }
+}
+
 .hud-bottom {
   position: absolute; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom));
   display: flex; justify-content: center; gap: 0.625em;

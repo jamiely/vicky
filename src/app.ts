@@ -221,8 +221,7 @@ export class Game {
       const before = parties[side];
       const after = this.rules.partyEnds[side];
       if (after !== null && (before === null || after > before)) {
-        this.sound.partyStart(side);
-        this.stage.flash(side === 'ball' ? 'ballParty' : 'ticketParty', 0);
+        this.celebrateParty(side);
       } else if (before !== null && after === null) {
         this.sound.partyEnd(side);
       }
@@ -252,6 +251,7 @@ export class Game {
     if (ballParty && color === 'yellow') {
       this.sound.jackpot(pay);
       this.stage.flash('jackpot', pay);
+      this.hud.stamp('jackpot', 'SUPER JACKPOT!', `+${pay.toLocaleString('en-US')}`);
     } else {
       this.sound.pocket(color, ballParty);
     }
@@ -262,10 +262,15 @@ export class Game {
     this.rules.ladder[side] = RULES.ladderSteps - 1;
     const parties = { ...this.rules.partyEnds };
     this.applySlot(SLOTS.indexOf(side));
-    if (parties[side] === null) {
-      this.sound.partyStart(side);
-      this.stage.flash(side === 'ball' ? 'ballParty' : 'ticketParty', 0);
-    }
+    if (parties[side] === null) this.celebrateParty(side);
+  }
+
+  /** A party started: its fanfare, the LCD flash, and a stamp over the machine saying what it pays. */
+  private celebrateParty(side: Side): void {
+    this.sound.partyStart(side);
+    this.stage.flash(side === 'ball' ? 'ballParty' : 'ticketParty', 0);
+    if (side === 'ball') this.hud.stamp('ballParty', 'BALL PARTY!', 'DOUBLE BALLS · YELLOW = JACKPOT');
+    else this.hud.stamp('ticketParty', 'TICKET PARTY!', 'TOP TICKETS EVERY HIT');
   }
 
   /** Starts a free-play run on the machine as it stands: fresh stock and score, same tray, tower, and jackpot. */
