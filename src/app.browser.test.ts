@@ -291,6 +291,7 @@ describe('free-play run', () => {
     expect(game.run.phase).toBe('sweep');
     expect(game.physics.pusherSpeed).toBe(RUN.sweepPusherSpeed);
     game.physics.pusherSpeed = 0;
+    game.hud.stamp('jackpot', 'SUPER JACKPOT!', '+1,200'); // a late jackpot's stamp must not cover the result card
     n = 0;
     while (game.run.active && n++ < 4000) {
       game.step();
@@ -298,6 +299,7 @@ describe('free-play run', () => {
     }
     expect(game.run.phase).toBe('over');
     expect(cues.mock.calls.map(([c]) => c)).toEqual(['suddenDeath', 'over']);
+    expect(root.querySelector('.stamp')).toBeNull();
     const score = game.run.finalScore;
     expect(score).toBeGreaterThanOrEqual(2500);
     expect(game.initials).not.toBeNull();

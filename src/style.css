@@ -86,7 +86,7 @@ button { font: inherit; }
 
 /* Big-moment stamp over the machine: slams in, holds, fades (Hud.stamp removes it after STAMP_MS). */
 .stamp {
-  position: absolute; left: 50%; top: 42%; z-index: 3; width: calc(100% - 24px); max-width: 30em;
+  position: absolute; left: 50%; top: 42%; z-index: 3; width: max-content; max-width: calc(100% - 24px);
   display: grid; justify-items: center; gap: 0.15em; text-align: center; pointer-events: none;
   transform: translate(-50%, -50%); animation: stamp 2.4s cubic-bezier(0.2, 1.6, 0.4, 1) both;
 }

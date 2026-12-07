@@ -269,7 +269,7 @@ export class Game {
   private celebrateParty(side: Side): void {
     this.sound.partyStart(side);
     this.stage.flash(side === 'ball' ? 'ballParty' : 'ticketParty', 0);
-    if (side === 'ball') this.hud.stamp('ballParty', 'BALL PARTY!', 'DOUBLE BALLS · YELLOW = JACKPOT');
+    if (side === 'ball') this.hud.stamp('ballParty', 'BALL PARTY!', '2× BALLS · YELLOW = JACKPOT');
     else this.hud.stamp('ticketParty', 'TICKET PARTY!', 'TOP TICKETS EVERY HIT');
   }
 
@@ -343,6 +343,7 @@ export class Game {
     this.physics.pusherSpeed = 1;
     this.firing = false;
     this.rules.endParties();
+    this.hud.clearStamp();
     this.sound.run('over');
     this.hud.push({ text: `Run over: ${this.run.finalScore.toLocaleString('en-US')}`, tone: 'info' });
     // Free play banks the finished score first; playing again starts the next run at 0.

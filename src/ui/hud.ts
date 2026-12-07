@@ -183,14 +183,24 @@ export class Hud {
 
   /**
    * Big moment: a giant stamp over the machine (headline and optional amount), with a confetti burst for a jackpot.
-   * A newer stamp replaces the current one.
+   * A newer stamp replaces the current one, except that a party never cuts a jackpot's stamp short. Decorative:
+   * the feed announces the same event to screen readers.
    */
   stamp(kind: 'jackpot' | 'ballParty' | 'ticketParty', title: string, detail = ''): void {
-    this.host.querySelector('.stamp')?.remove();
+    const current = this.host.querySelector('.stamp');
+    if (current?.classList.contains('stamp-jackpot') && kind !== 'jackpot') return;
+    current?.remove();
     const el = document.createElement('div');
     el.className = `stamp stamp-${kind}`;
-    el.setAttribute('role', 'status');
-    el.innerHTML = `<b>${title}</b>${detail ? `<strong>${detail}</strong>` : ''}`;
+    el.setAttribute('aria-hidden', 'true');
+    const headline = document.createElement('b');
+    headline.textContent = title;
+    el.append(headline);
+    if (detail) {
+      const line = document.createElement('strong');
+      line.textContent = detail;
+      el.append(line);
+    }
     if (kind === 'jackpot') {
       for (let i = 0; i < CONFETTI; i++) {
         const bit = document.createElement('i');
@@ -202,6 +212,11 @@ export class Hud {
     }
     this.host.append(el);
     setTimeout(() => el.remove(), STAMP_MS);
+  }
+
+  /** Removes any stamp at once (a run ended: the result card must stay readable). */
+  clearStamp(): void {
+    this.host.querySelector('.stamp')?.remove();
   }
 
   push(notice: Notice): void {

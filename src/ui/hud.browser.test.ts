@@ -153,7 +153,12 @@ describe('Hud', () => {
     expect(host.querySelectorAll('.stamp')).toHaveLength(1);
     expect(host.querySelector('.stamp-jackpot strong')!.textContent).toBe('+1,202');
     expect(host.querySelectorAll('.stamp i').length).toBeGreaterThan(20);
+    hud.stamp('ticketParty', 'TICKET PARTY!'); // a party never cuts a jackpot short
+    expect(host.querySelector('.stamp')!.classList.contains('stamp-jackpot')).toBe(true);
     vi.advanceTimersByTime(STAMP_MS);
+    expect(host.querySelector('.stamp')).toBeNull();
+    hud.stamp('ticketParty', 'TICKET PARTY!');
+    hud.clearStamp();
     expect(host.querySelector('.stamp')).toBeNull();
   });
 
