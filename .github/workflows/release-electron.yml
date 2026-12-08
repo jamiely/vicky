@@ -74,6 +74,8 @@ jobs:
           body: |
             Windows desktop builds from commit `${{ github.sha }}`.
             Use the `portable.exe` download with LaunchBox; the `setup.exe` download installs the game.
+
+            Built from ${{ github.sha }}
           files: release-assets/*.exe
           overwrite_files: true
           fail_on_unmatched_files: true
