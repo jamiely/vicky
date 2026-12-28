@@ -458,7 +458,13 @@ export class Game {
     listen(window, 'keyup', (e) => {
       if (e.code === 'Space') this.release('key');
     });
-    listen(window, 'blur', () => this.release());
+    listen(window, 'blur', () => {
+      // A focus change can swallow pointerup/cancel. Forget the interrupted gesture so the next
+      // single touch is a launch, not a pinch with a finger that is no longer on the cabinet.
+      pointers.clear();
+      pinchSpread = 0;
+      this.release();
+    });
     // The layout (portrait = vertical cabinet) follows the viewport shape; the HUD restyles via `data-layout`.
     const resize = (): void => {
       this.stage.resize();

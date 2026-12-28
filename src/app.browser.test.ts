@@ -177,6 +177,27 @@ describe('zoom', () => {
     touch(game, 'pointerup', 1, 400);
   });
 
+  it('starts a fresh launch after focus interrupts a touch or pinch', async () => {
+    const { game } = await boot();
+    touch(game, 'pointerdown', 1, 100);
+    expect(game.firing).toBe(true);
+    window.dispatchEvent(new Event('blur')); // no pointerup arrives for the first finger
+    expect(game.firing).toBe(false);
+    touch(game, 'pointerdown', 2, 200);
+    expect(game.firing).toBe(true);
+    touch(game, 'pointerdown', 3, 300);
+    expect(game.firing).toBe(false);
+    touch(game, 'pointermove', 3, 400);
+    expect(view.zoom).toBeCloseTo(zoom0 / 2);
+    window.dispatchEvent(new Event('blur')); // interruption during a pinch
+    touch(game, 'pointerdown', 4, 100);
+    expect(game.firing).toBe(true);
+    touch(game, 'pointermove', 4, 300);
+    expect(view.zoom).toBeCloseTo(zoom0 / 2); // no phantom pinch changes the camera
+    touch(game, 'pointerup', 4, 300);
+    expect(game.firing).toBe(false);
+  });
+
   it('leaves the wheel to orbit controls in orbit mode', async () => {
     const { game } = await boot();
     VIEW.orbit = true;
